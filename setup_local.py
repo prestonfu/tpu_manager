@@ -14,7 +14,7 @@ ZONE = 'europe-west4-b'
 
 SSH_CONFIG = os.path.expanduser('~/.ssh/config')
 SSH_KEY = '~/.ssh/google_compute_engine'
-SSH_USER = 'root'
+SSH_USER = 'preston'
 
 
 def describe_tpu(tpu_name, project, zone):
