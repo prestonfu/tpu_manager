@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tpu-manager"
+version = "0.1.0"
+requires-python = ">=3.9"
+dependencies = [
+    "libtmux",
+    "tqdm",
+    "pyyaml",
+]
+
+[project.scripts]
+tpu-setup = "setup_local:main"
+tpu-tmux = "tmux:main"
+gcloud-connect = "gcloud_connect:main"
+tpu-manager = "help:main"
+
+[tool.setuptools]
+py-modules = ["setup_local", "tmux", "gcloud_connect", "help"]
