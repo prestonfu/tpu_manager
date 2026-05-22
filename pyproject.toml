@@ -15,8 +15,8 @@ dependencies = [
 [project.scripts]
 tpu-setup = "setup_local:main"
 tpu-tmux = "tmux:main"
-gcloud-connect = "gcloud_connect:main"
+tpu-connect = "tpu_connect:main"
 tpu-manager = "help:main"
 
 [tool.setuptools]
-py-modules = ["setup_local", "tmux", "gcloud_connect", "help"]
+py-modules = ["setup_local", "tmux", "tpu_connect", "help"]

@@ -34,12 +34,18 @@ def update_local_tmux_for_tpu(tpu_name, tag, ips, project, zone, root=False):
     window.select()
 
     user = 'root' if root else 'preston'
-    remote_cmd = (
+    # Remote command run after connecting (either via SSH or gcloud fallback)
+    attach_cmd = (
         "bash -lc 'tmux has-session -t {tag} 2>/dev/null && exec tmux attach -t {tag} "
         "|| {{ echo \"[worker {i}] attach failed; existing sessions:\"; tmux ls; sleep 86400; }}'"
     )
+    gcloud_cmd = (
+        "gcloud compute tpus tpu-vm ssh {user}@{tpu_name}"
+        " --project={project} --zone={zone} --worker={i}"
+        " -- {attach}"
+    )
 
-    for i in tqdm(range(len(ips)), total=len(ips)):
+    for i, ip in tqdm(enumerate(ips), total=len(ips)):
         if i == 0:
             pane = window.active_pane
         elif i == 1:
@@ -54,16 +60,17 @@ def update_local_tmux_for_tpu(tpu_name, tag, ips, project, zone, root=False):
 
         pane.select()
 
-        cmd = [
-            'gcloud', 'alpha', 'compute', 'tpus', 'tpu-vm', 'ssh',
-            f'{user}@{tpu_name}',
-            f'--project={project}',
-            f'--zone={zone}',
-            f'--worker={i}',
-            '--',
-            remote_cmd.format(tag=shlex.quote(tag), i=i),
-        ]
-        pane.send_keys(' '.join(shlex.quote(tok) for tok in cmd), enter=True)
+        attach = attach_cmd.format(tag=shlex.quote(tag), i=i)
+        fallback = gcloud_cmd.format(
+            user=user, tpu_name=tpu_name, project=project, zone=zone, i=i,
+            attach=shlex.quote(attach),
+        )
+        direct_ssh = (
+            f"ssh -t -o ConnectTimeout=5 -o StrictHostKeyChecking=no"
+            f" -i ~/.ssh/google_compute_engine {user}@{ip} {shlex.quote(attach)}"
+        )
+        shell_cmd = f"{direct_ssh} || {fallback}"
+        pane.send_keys(shell_cmd, enter=True)
         window.select_layout('tiled')
 
     print(f'View the results with: tmux attach -t {session_name}')

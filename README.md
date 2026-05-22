@@ -30,12 +30,12 @@ tpu-tmux v5e-tpu-32-0 train
 tpu-tmux v5e-tpu-32-0 train --root
 ```
 
-### `gcloud-connect <tpu_name>`
+### `tpu-connect <tpu_name>`
 
 SSH into a single worker via gcloud using stored project/zone metadata.
 
 ```bash
-gcloud-connect v5e-tpu-128-0
-gcloud-connect v5e-tpu-128-0 --worker 3
-gcloud-connect v5e-tpu-128-0 --root
+tpu-connect v5e-tpu-128-0
+tpu-connect v5e-tpu-128-0 --worker 3
+tpu-connect v5e-tpu-128-0 --root
 ```

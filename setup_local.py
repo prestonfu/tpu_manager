@@ -9,8 +9,6 @@ import yaml
 THIS_DIR = os.path.dirname(os.path.abspath(__file__))
 DATA_DIR = os.path.join(THIS_DIR, 'data')
 
-# Hardcoded zone — change if your TPUs live elsewhere
-ZONE = 'europe-west4-b'
 
 SSH_CONFIG = os.path.expanduser('~/.ssh/config')
 SSH_KEY = '~/.ssh/google_compute_engine'
@@ -132,7 +130,7 @@ def main():
     )
     parser.add_argument('tpu_name', help='TPU node name, e.g. v5e-tpu-32-0')
     parser.add_argument('project', help='GCP project ID, e.g. cmu-aidm-v2')
-    parser.add_argument('--zone', default=ZONE, help=f'GCP zone (default: {ZONE})')
+    parser.add_argument('zone', help='GCP zone, e.g. europe-west4-b')
     parser.add_argument('--user', default=SSH_USER, help=f'SSH user (default: {SSH_USER})')
     parser.add_argument('--ssh-hostname', default=None,
                         help='Hostname alias in ~/.ssh/config (default: same as tpu_name)')
